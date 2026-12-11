@@ -14,7 +14,16 @@ export default defineConfig({
   // URL, which is reported in Search Console as "Submitted URL marked
   // noindex". Excluded here so the sitemap only ever advertises indexable
   // pages. Astro already omits 404.
-  integrations: [sitemap({ filter: (page) => !page.endsWith('/thanks/') })],
+  //
+  // /v/ holds private, link-only screening pages (noindex, nofollow). They
+  // must never be advertised anywhere — excluding the whole prefix means a
+  // new screening page cannot leak into the sitemap by being forgotten here.
+  integrations: [
+    sitemap({
+      filter: (page) =>
+        !page.endsWith('/thanks/') && !new URL(page).pathname.startsWith('/v/'),
+    }),
+  ],
 
   // All styles ship as external CSS files — no inline <style> except Astro's
   // own island stylesheet, which security.csp hashes. Keeps style-src free of

@@ -1,0 +1,125 @@
+/* Design tokens + the single @font-face — shared by Base.astro and any page
+ * that deliberately does not use Base (e.g. the private /v/ screening pages).
+ * Imported, never copied: Astro bundles styles per entry point, so a page
+ * that only references these tokens without importing them gets none.
+ * There is exactly one @font-face in the project; never add a second. */
+
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('/fonts/montserrat-var-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+  /* Porsche-informed DED dark palette */
+  --bg-dark:        #03040E;
+  --bg-surface:     #111217;
+  --bg-mid:         #1A1B22;
+  --bg-light:       #F6F3EC;
+  --text-primary:   #F5F4F0;
+  --text-secondary: hsl(240 0.6% 67.3%);
+  --text-dark:      #0F1014;
+  --accent:         #3457C6;
+  --accent-hover:   #2A47A0;
+
+  /* ── Shared dark-UI tokens — single source of truth.
+     Previously duplicated in index.astro (.hp) and
+     work/[slug].astro (.work). ── */
+  --black:      #03040E;
+  --card-bg:    #141519;
+  --white:      #FAFAFA;
+  --text-white: #F5F4F0;
+  --text-muted: rgba(245,244,240,0.5);
+  --gap:        20px;
+
+  /* Work / project-page surfaces */
+  --w-bg:              #03040E;
+  --w-surface:         #0F1116;
+  --w-card:            #141519;
+  --w-text:            #F5F4F0;
+  --w-muted:           rgba(245,244,240,0.62);
+  --w-faint:           rgba(245,244,240,0.5);
+  --w-hairline:        rgba(255,255,255,0.09);
+  --w-hairline-strong: rgba(255,255,255,0.16);
+  --w-accent:          #3457C6;
+  --w-accent-soft:     rgba(52,87,198,0.18);
+  --w-ease-out:        cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Legacy tokens — phased out component by component */
+  --bg:      #F6F3EC;
+  --blue:    #3457C6;
+  --bluedk:  #2A47A0;
+  --peri:    #90A5D1;
+  --peridk:  #6E84B4;
+  --sand:    #DDD3BC;
+  --sandlt:  #EBE4D4;
+  --slate:   #5A6269;
+  --slatedk: #363D43;
+  --taupe:   #A59A88;
+  --taupedk: #8C8270;
+  --midblue: #4A6FB5;
+
+  --disp: 'Montserrat', sans-serif;
+  --mid:  'Montserrat', sans-serif;
+  --body: 'Montserrat', -apple-system, system-ui, sans-serif;
+
+  /* ── Page shell ────────────────────────────────────────────────
+     Every full-width band measures from these, so all sections share
+     one text edge. Values taken from the Selected-work section, which
+     is the reference width. */
+  --shell-max: 1600px;
+  --shell-pad: clamp(40px, 5vw, 100px);
+
+  /* Inner padding on highlightable list rows (Studio services, Industry
+     experience). Rows carry an equal NEGATIVE horizontal margin, so text
+     still sits on the column edge at rest and only the hover tint bleeds
+     outward. Changing this keeps text and tint in step automatically. */
+  --row-pad: 22px;
+
+  /* ── Type scale — the site's type hierarchy ────────────────────
+     Single source of truth for eyebrow / section head / item / body.
+     Consumed by index.astro (work, about, testimonials, contact) and
+     ServicesSection.astro. Still to migrate: SiteNav, SiteFooter,
+     work/[slug].astro, work/index.astro.
+
+     Colour tokens come in light/dark pairs. The *-on-dark variants are
+     for bands over --black / #0F1014 (work grid, testimonials); the
+     light values fail contrast there and must not be used. */
+  --type-eyebrow-size:      11px;
+  --type-eyebrow-weight:    500;
+  --type-eyebrow-track:     0.2em;
+  --type-eyebrow-transform: uppercase;
+  --type-eyebrow-color:         var(--accent);
+  /* Periwinkle, not --accent: #3457C6 on #0F1014 is only 3.0:1. */
+  --type-eyebrow-color-on-dark: var(--peri);
+
+  /* Page H1 — the hero setting, used by every page's single H1
+     (homepage hero, project title, /work, /services/*, /start, 404).
+     Per-page layout constraints like max-width/text-wrap stay local. */
+  --type-h1-size:    clamp(2.4rem, 5vw + 0.3rem, 5rem);
+  --type-h1-weight:  300;
+  --type-h1-track:   -0.02em;
+  --type-h1-leading: 1.04;
+
+  --type-head-size:          clamp(1.8rem, 3vw, 2.8rem);
+  --type-head-weight:        300;
+  --type-head-track:         -0.01em;
+  --type-head-leading:       1.1;
+  --type-head-color:         var(--text-dark);
+  --type-head-color-on-dark: var(--text-white);
+
+  --type-item-size:   clamp(1.05rem, 1.6vw, 1.45rem);
+  --type-item-weight: 300;
+  --type-item-track:  -0.01em;
+
+  --type-body-size:          18px;
+  --type-body-weight:        300;
+  --type-body-leading:       1.7;
+  --type-body-color:         rgba(15, 16, 20, 0.65);
+  --type-body-color-on-dark: rgba(245, 244, 240, 0.72);
+
+  --type-accent: var(--accent);
+}

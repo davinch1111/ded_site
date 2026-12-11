@@ -106,6 +106,28 @@ interactivity is vanilla JS in Astro `<script>` islands, always bundled to exter
 
 `src/pages/_music.astro` is underscore-prefixed, so Astro excludes it from routing.
 
+### Private screening pages — `/v/<random-hex>/`
+
+Link-only pages for sharing film drafts. `/v/158ad78f445fb1325a1d65e0/` is
+"The Find" (first draft, section one; Cloudflare Stream video
+`3ec15b35f4d88f1b3d9c12af02835d9c`). Rules for every page under `/v/`:
+
+- **Self-contained — never `Base.astro`.** No nav, footer, intro wipe,
+  showreel or analytics. Imports only `src/styles/tokens.css`.
+- `<meta name="robots" content="noindex, nofollow">`, **no canonical**, no OG.
+- **Excluded from the sitemap by PREFIX** in `astro.config.mjs`, so a new
+  `/v/` page cannot leak in by being forgotten. `public/_headers` adds
+  `X-Robots-Tag: noindex, nofollow, noarchive` on `/v/*` as a backstop —
+  path-scoped, so correct on every host.
+- **Linked from nowhere**, and **never listed in `robots.txt` or
+  `llms.txt`** — a `Disallow: /v/…` line would publish the path.
+- Slug is random hex (`openssl rand -hex 12`), never the film's name.
+- **Unguessable is not access control.** The video ID is in the page source
+  and the Stream video is public. For real gating, enable *Require signed
+  URLs* on the video in Stream (that needs a token-minting Function).
+- Video stays on Stream; never commit the file. Films that open on black need
+  an explicit poster `time=` — Stream's default thumbnail is the 0s frame.
+
 ### Cloudflare Pages Functions (`site/functions/`)
 
 Server-side code, deployed alongside the static build. **Not** part of
@@ -202,8 +224,11 @@ Lighthouse **SEO 100 / Accessibility 100**, desktop and mobile, on `/`,
 
 ### Components & data
 
-- `src/layouts/Base.astro` — `<head>`, `@font-face`, **all design tokens in `:root`**, intro
-  wipe, global scroll-reveal, Cloudflare Analytics beacon.
+- `src/layouts/Base.astro` — `<head>`, intro wipe, global scroll-reveal, Cloudflare
+  Analytics beacon. Imports `src/styles/tokens.css`.
+- **`src/styles/tokens.css` — the single `@font-face` and ALL design tokens in `:root`.**
+  Extracted from Base so pages that deliberately skip Base (`/v/`) share the real tokens
+  by import rather than a drifting copy.
 - `src/components/SiteNav.astro` — fixed bar; contents capped by `.nav-inner` to the shell
   width. Desktop inline menu; **<768px** (`max-width: 767.98px`, so 768 itself is desktop)
   hamburger → full-screen overlay with `aria-expanded`, Escape, focus trap, focus moved into
@@ -378,7 +403,7 @@ Self-hosted **variable** woff2 (`public/fonts/montserrat-var-latin.woff2`, axis 
 preloaded, `font-display: swap`. No Google Fonts, no Font Awesome — icons are inline SVG.
 There is exactly one `@font-face`; never add a second.
 
-All type comes from tokens in `Base.astro :root`. **Do not hardcode type in new work.**
+All type comes from tokens in `src/styles/tokens.css` (`:root`). **Do not hardcode type in new work.**
 
 | Token group | Value |
 |---|---|

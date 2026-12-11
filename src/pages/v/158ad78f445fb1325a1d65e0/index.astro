@@ -1,0 +1,181 @@
+---
+// PRIVATE SCREENING PAGE — "The Find", first draft, first section.
+//
+// Shared by direct link only. Deliberately:
+//   - NOT built on Base.astro: no nav, footer, intro wipe, showreel or
+//     analytics. Only the type/colour tokens are shared, by import.
+//   - noindex, nofollow, and no canonical.
+//   - excluded from the sitemap (astro.config.mjs filters every /v/ path).
+//   - linked from nowhere on the site. Do not add it to nav, footer, 404,
+//     llms.txt or robots.txt. A robots.txt Disallow would PUBLISH the path.
+//
+// The slug is random hex and carries no film name. That makes it hard to
+// guess, not access-controlled: anyone holding the link can watch, and the
+// Stream video ID is visible in the page source. For real access control,
+// turn on "Require signed URLs" for this video in Cloudflare Stream.
+//
+// The video lives on Cloudflare Stream, never in this repo.
+import '../../../styles/tokens.css';
+
+const STREAM = 'https://customer-svfce6is3mlvvekf.cloudflarestream.com';
+const VIDEO_ID = '3ec15b35f4d88f1b3d9c12af02835d9c';
+// The cut opens on black, so Stream's default thumbnail (0s) is a black
+// frame. 5s is the wide establishing shot of the village.
+const POSTER_TIME = '5s';
+const poster = `${STREAM}/${VIDEO_ID}/thumbnails/thumbnail.jpg?time=${POSTER_TIME}&height=1080`;
+const iframeSrc = `${STREAM}/${VIDEO_ID}/iframe?preload=metadata&poster=${encodeURIComponent(poster)}`;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>The Find — first draft</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preload" href="/fonts/montserrat-var-latin.woff2" as="font" type="font/woff2" crossorigin />
+</head>
+<body class="screening">
+  <main class="scr">
+    <header class="scr__head">
+      <p class="scr__eyebrow">First draft · Section one</p>
+      <h1 class="scr__title">The Find</h1>
+      <p class="scr__note">A first cut of the opening section, shared privately. Please don't forward it.</p>
+    </header>
+
+    <div class="scr__player">
+      <iframe
+        src={iframeSrc}
+        title="The Find — first draft, section one"
+        loading="eager"
+        allow="accelerometer; gyroscope; encrypted-media; picture-in-picture; fullscreen"
+        allowfullscreen
+      ></iframe>
+    </div>
+
+    <p class="scr__feedback">
+      Notes welcome: <a href="mailto:info@davidedigerdesign.com?subject=The%20Find%20%E2%80%94%20draft%20notes">info@davidedigerdesign.com</a>
+    </p>
+  </main>
+</body>
+</html>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { background: var(--bg-dark); }
+
+  body.screening {
+    min-height: 100svh;
+    background: var(--bg-dark);
+    color: var(--text-primary);
+    font-family: var(--body);
+    font-weight: var(--type-body-weight);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .scr {
+    /* The player is the page: wide, but never taller than the viewport
+       allows once the header is accounted for (16:9 of ~(100svh - 15rem)). */
+    width: min(100%, 1440px, calc((100svh - 15rem) * 16 / 9 + 2 * var(--shell-pad)));
+    margin: 0 auto;
+    padding: clamp(32px, 6svh, 72px) var(--shell-pad) clamp(32px, 5svh, 56px);
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: clamp(20px, 3svh, 32px);
+  }
+
+  .scr__eyebrow {
+    font-size: var(--type-eyebrow-size);
+    font-weight: var(--type-eyebrow-weight);
+    letter-spacing: var(--type-eyebrow-track);
+    text-transform: var(--type-eyebrow-transform);
+    color: var(--type-eyebrow-color-on-dark);
+    margin-bottom: 14px;
+  }
+
+  .scr__title {
+    font-size: var(--type-head-size);
+    font-weight: var(--type-head-weight);
+    letter-spacing: var(--type-head-track);
+    line-height: var(--type-head-leading);
+    color: var(--type-head-color-on-dark);
+  }
+
+  .scr__note {
+    margin-top: 10px;
+    font-size: 15px;
+    line-height: 1.6;
+    color: var(--type-body-color-on-dark);
+    max-width: 60ch;
+  }
+
+  .scr__player {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .scr__player iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .scr__feedback {
+    font-size: 13px;
+    color: var(--w-faint);
+  }
+
+  .scr__feedback a {
+    color: var(--type-body-color-on-dark);
+    text-decoration: underline;
+    text-decoration-color: rgba(245, 244, 240, 0.3);
+    text-underline-offset: 3px;
+    transition: color 200ms ease-out, text-decoration-color 200ms ease-out;
+  }
+
+  .scr__feedback a:hover,
+  .scr__feedback a:focus-visible {
+    color: var(--text-primary);
+    text-decoration-color: var(--accent);
+  }
+
+  .scr__feedback a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  /* Phones, portrait: the film runs edge to edge; text keeps the gutter. */
+  @media (max-width: 600px) {
+    .scr { justify-content: flex-start; padding-top: 40px; }
+    .scr__player {
+      width: calc(100% + 2 * var(--shell-pad));
+      margin-inline: calc(-1 * var(--shell-pad));
+      border-radius: 0;
+    }
+  }
+
+  /* Phones, landscape: the header cannot share the screen with a 16:9
+     player, so it scrolls away above it and the player sizes to the full
+     viewport height. Fullscreen is one tap away in the Stream controls. */
+  @media (orientation: landscape) and (max-height: 500px) {
+    .scr { width: 100%; justify-content: flex-start; }
+    .scr__player {
+      width: min(100%, calc(100svh * 16 / 9));
+      margin-inline: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scr__feedback a { transition: none; }
+  }
+</style>

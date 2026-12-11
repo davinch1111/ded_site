@@ -9,3 +9,10 @@
   Permissions-Policy: geolocation=(), microphone=(), camera=()
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Content-Security-Policy: frame-ancestors 'self'
+
+# Private link-only screening pages. Backstop for the per-page robots meta:
+# path-scoped, so it is correct on every host (unlike the preview noindex,
+# which needs the host-aware middleware). Never list /v/ in robots.txt —
+# a Disallow line would publish the path.
+/v/*
+  X-Robots-Tag: noindex, nofollow, noarchive
